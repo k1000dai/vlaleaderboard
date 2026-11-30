@@ -200,6 +200,12 @@ export const LIBERO: Benchmark = {
       details: { spatial: 97.7, object: 98.5, goal: 95.3 },
       notes: 'Primary sources: https://arxiv.org/html/2511.00091v1, Table 1 and Section 4.2; official project page: https://wenlixiao.com/self-improve-VLA-PLD; benchmark: https://lifelong-robot-learning.github.io/LIBERO/. π0 fine-tuned on Probe, Learn, Distill (PLD) data reports LIBERO success rates (%) of Spatial 97.7, Object 98.5, and Goal 95.3, averaging 97.2% across these three suites. The paper evaluates 50 episodes per task and trains on LIBERO-90; no LIBERO-Long score is reported for this row, so this three-suite average is not directly comparable to four-suite means or rows using different fine-tuning and inference protocols.',
     },
+    {
+      modelId: 'sv-vla',
+      score: 90.9,
+      details: { goal: 94.4, object: 95.3, spatial: 83.0 },
+      notes: 'Primary sources: https://arxiv.org/html/2604.02965, Table 1 and Sections 4.1-4.3; official repository: https://github.com/edsad122/SV-VLA; benchmark: https://lifelong-robot-learning.github.io/LIBERO/. SV-VLA uses a frozen OpenVLA-OFT heavy VLA with macro-action chunk K=64 and a learned verifier with light chunk K=8; it reports success rates (%) of Goal 94.4, Object 95.3, and Spatial 83.0, averaging 90.9% across the three reported suites, with 2.17x inference speed-up relative to the K=8 open-loop baseline. This is a verifier/inference-policy result rather than a separately pretrained VLA checkpoint and reports no LIBERO-Long score, so it is not directly comparable to standard four-suite model rows.'
+    },
   ],
 };
 

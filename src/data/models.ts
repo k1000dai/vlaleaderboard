@@ -1143,6 +1143,20 @@ export const MODELS: Record<string, ModelEntry> = {
         description: 'π0 fine-tuned with Probe, Learn, Distill (PLD), a residual-RL and distribution-aware data-generation pipeline.',
         dateAdded: '2025-10-30',
     },
+    'sv-vla': {
+        id: 'sv-vla',
+        name: 'SV-VLA',
+        paper: {
+            title: 'Open-Loop Planning, Closed-Loop Verification: Speculative Verification for VLA',
+            authors: ['Zihua Wang', 'Zhitao Lin', 'Ruibo Li', 'Yu Zhang', 'Xu Yang', 'Siya Mi', 'Xiu-Shen Wei'],
+            year: 2026,
+            arxivId: '2604.02965',
+        },
+        githubUrl: 'https://github.com/edsad122/SV-VLA',
+        isOpenSource: true,
+        description: 'A lightweight verifier that monitors long action chunks from a frozen heavy VLA and triggers replanning when execution deviates.',
+        dateAdded: '2026-11-30',
+    },
 };
 
 // Merge auto-generated RoboLab and RoboDojo models. Hand-maintained entries above always win.
