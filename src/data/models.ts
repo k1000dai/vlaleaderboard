@@ -1130,6 +1130,19 @@ export const MODELS: Record<string, ModelEntry> = {
         description: 'A simulation-trained object-centric residual policy that improves a frozen VLA zero-shot on a real Franka Research 3 robot.',
         dateAdded: '2026-10-01',
     },
+    'pi0-pld': {
+        id: 'pi0-pld',
+        name: 'π0-PLD',
+        paper: {
+            title: 'Self-Improving Vision-Language-Action Models with Data Generation via Residual RL',
+            authors: ['Wenli Xiao', 'Haotian Lin', 'Andy Peng', 'Haoru Xue', 'Tairan He', 'Yuqi Xie', 'Fengyuan Hu', 'Jimmy Wu', 'Zhengyi Luo', 'Linxi Fan', 'Guanya Shi', 'Yuke Zhu'],
+            year: 2025,
+            arxivId: '2511.00091',
+        },
+        websiteUrl: 'https://wenlixiao.com/self-improve-VLA-PLD',
+        description: 'π0 fine-tuned with Probe, Learn, Distill (PLD), a residual-RL and distribution-aware data-generation pipeline.',
+        dateAdded: '2025-10-30',
+    },
 };
 
 // Merge auto-generated RoboLab and RoboDojo models. Hand-maintained entries above always win.
