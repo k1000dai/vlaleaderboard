@@ -36,7 +36,7 @@ export const LIBERO: Benchmark = {
     { id: 'object', name: 'LIBERO-Object', higherIsBetter: true, format: 'percentage' },
     { id: 'spatial', name: 'LIBERO-Spatial', higherIsBetter: true, format: 'percentage' },
   ],
-  lastUpdated: '2026-09-23',
+  lastUpdated: '2026-11-30',
   scores: [
     {
       modelId: 'lara-vla',
@@ -193,6 +193,12 @@ export const LIBERO: Benchmark = {
       score: 99.1,
       details: { spatial: 99.4, object: 99.1, goal: 99.2, long: 98.5 },
       notes: 'Primary sources: https://arxiv.org/html/2509.09674v1, Table 2 and Section 4.1; official repository: https://github.com/PRIME-RL/SimpleVLA-RL; benchmark: https://lifelong-robot-learning.github.io/LIBERO/. The paper reports the OpenVLA-OFT + SimpleVLA-RL result on the standard LIBERO Spatial/Object/Goal/Long suites: 99.4%, 99.1%, 99.2%, and 98.5%, averaging 99.1%. Evaluation averages success over 50 held-out scenarios per task (10 tasks per suite); this is the paper\'s RL-finetuned OpenVLA-OFT result and is not directly comparable to rows using different data, seeds, or inference protocols.',
+    },
+    {
+      modelId: 'pi0-pld',
+      score: 97.2,
+      details: { spatial: 97.7, object: 98.5, goal: 95.3 },
+      notes: 'Primary sources: https://arxiv.org/html/2511.00091v1, Table 1 and Section 4.2; official project page: https://wenlixiao.com/self-improve-VLA-PLD; benchmark: https://lifelong-robot-learning.github.io/LIBERO/. π0 fine-tuned on Probe, Learn, Distill (PLD) data reports LIBERO success rates (%) of Spatial 97.7, Object 98.5, and Goal 95.3, averaging 97.2% across these three suites. The paper evaluates 50 episodes per task and trains on LIBERO-90; no LIBERO-Long score is reported for this row, so this three-suite average is not directly comparable to four-suite means or rows using different fine-tuning and inference protocols.',
     },
   ],
 };
