@@ -3,7 +3,7 @@
 // ============================================
 
 import type { Benchmark } from '../types';
-import { ROBO_LAB } from './robolab';
+import { ROBO_LAB as GENERATED_ROBO_LAB } from './robolab';
 import { ROBO_DOJO_SIM } from './robodojo';
 
 // ============================================
@@ -495,7 +495,7 @@ export const LIBERO_PRO: Benchmark = {
     { id: 'obj_task', name: 'Object (Task)', higherIsBetter: true, format: 'decimal' },
     { id: 'obj_env', name: 'Object (Env)', higherIsBetter: true, format: 'decimal' },
   ],
-  lastUpdated: '2025-12-19',
+  lastUpdated: '2026-12-09',
   scores: [
     {
       modelId: 'pi0.5',
@@ -557,6 +557,17 @@ export const LIBERO_PRO: Benchmark = {
       score: 0.438,
       details: { obj_pos: 0.61, obj_task: 0.63, goal_pos: 0.43, goal_task: 0.36, spatial_pos: 0.29, spatial_task: 0.31 },
       notes: 'Primary source: https://arxiv.org/html/2606.19419v1, Table 1 and Sections 4.2–4.3; official project page: https://Playful-RATs.github.io; official repository: https://github.com/Playful-RATs/rats; benchmark definition: https://github.com/Zxy-MLlab/LIBERO-PRO. RATs reports LIBERO-PRO success rates (%) of Object Pos 61, Object Task 63, Goal Pos 43, Goal Task 36, Spatial Pos 29, and Spatial Task 31, with a six-split average of 43.8. The paper evaluates 10 tasks per split with 10 trials per task (600 reported rollouts); percentages are stored as fractions to match this registry. This row covers the six Pos/Task splits reported in the paper and is not directly comparable to legacy rows that include the full 20-column LIBERO-PRO schema or use different test-time systems.'
+    },
+    {
+      modelId: 'ash-libero',
+      score: 0.581,
+      details: {
+        goal_obj: 0.884, goal_pos: 0.332, goal_sem: 0.990, goal_task: 0.080, goal_env: 0.678,
+        spatial_obj: 0.976, spatial_pos: 0.646, spatial_sem: 0.964, spatial_task: 0.002, spatial_env: 0.540,
+        l10_obj: 0.616, l10_pos: 0.136, l10_sem: 0.924, l10_task: 0.068, l10_env: 0.704,
+        obj_obj: 0.900, obj_pos: 0.448, obj_sem: 0.986, obj_task: 0.000, obj_env: 0.754,
+      },
+      notes: 'Primary source: https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO (Model Card, Evaluation / Ash-Libero on LIBERO-PRO) and https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model. Evaluates all 20 LIBERO-PRO suites (500 episodes each; 10,000 episodes total; 58.1% mean vs 53.7% for our own run of original π0.5 LIBERO under the same official harness). Percentages are stored as 0–1 fractions to match the LIBERO-PRO registry schema. Ash-Libero (1.46B) was compressed from π0.5 LIBERO with CompactifAI and fine-tuned on LIBERO, LIBERO-Plus, and Multiverse-generated non-LIBERO-PRO layouts, with final checkpoint selection informed by LIBERO-PRO evaluations.',
     },
   ],
 };
@@ -1544,15 +1555,222 @@ export const MOLMO_SPACES: Benchmark = {
     { id: 'pnp', name: 'MolmoBot Pick & Place', higherIsBetter: true, format: 'percentage' },
     { id: 'pnp_next_to', name: 'MolmoBot Pick & Place-NextTo', higherIsBetter: true, format: 'percentage' },
     { id: 'pnp_color', name: 'MolmoBot Pick & Place-Color', higherIsBetter: true, format: 'percentage' },
+    { id: 'open', name: 'MolmoSpaces Open', higherIsBetter: true, format: 'percentage' },
+    { id: 'close', name: 'MolmoSpaces Close', higherIsBetter: true, format: 'percentage' },
     { id: 'overall', name: 'Overall Oracle Success', higherIsBetter: true, format: 'percentage' },
   ],
-  lastUpdated: '2026-09-25',
+  lastUpdated: '2026-12-09',
   scores: [
     {
       modelId: 'tiptop',
       score: 46.1,
       details: { pick: 68.7, pick_place: 33.2, msproc: 67.5, classic: 50.0, filament: 48.5, randcam: 47.8, pnp: 29.4, pnp_next_to: 38.0, pnp_color: 31.5, overall: 46.1 },
       notes: 'Primary sources: https://arxiv.org/html/2603.09971v2, Table III and Section VII-B; official project page: https://tiptop-robot.github.io/; official benchmark leaderboard: https://molmospaces.allen.ai/leaderboard; official repository: https://github.com/tiptop-robot/tiptop. Oracle success rate is defined as success anywhere during the time horizon, not only at episode end. TiPToP reports 68.7% on MolmoSpaces Pick, 33.2% on MolmoSpaces Pick & Place, 67.5% on MolmoBot Pick-MSProc, 50.0% on Classic, 48.5% on Filament, 47.8% on RandCam, 29.4% on Pick & Place, 38.0% on Pick & Place-NextTo, and 31.5% on Pick & Place-Color; overall 46.1%. The evaluation runs 1,000 episodes per task set (9,000 total), omits Open/Close, and uses zero robot or simulator demonstrations. This is the arXiv v2 snapshot dated 2026-07-28 and is not directly comparable to in-distribution-trained rows or end-of-episode-only success metrics.',
+    },
+    {
+      modelId: 'ash-droid',
+      score: 30.8,
+      details: { msproc: 57.8, classic: 20.0, filament: 17.0, randcam: 18.6, pnp: 20.5, pnp_next_to: 14.1, pnp_color: 25.6, open: 31.2, close: 72.3, overall: 30.8 },
+      notes: 'Primary source: https://huggingface.co/MultiverseComputingCAI/Ash-DROID (Model Card, Evaluation / Ash-Droid on MolmoSpaces) and https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model. Evaluates all 9 default-view MolmoSpaces tasks (1,000 episodes each for the 7 Pick/PnP/Open tasks and 915 episodes for Close; 8,915 episodes total; 30.8% mean vs 20.5% for our own run of original π0.5 DROID with the official code). Oracle success rate. Uses zero MolmoSpaces or MolmoBot training data (non-ID track; trained on DROID + PolaRiS), with final checkpoint selection informed by MolmoSpaces evaluations.',
+    },
+
+    {
+      modelId: 'silos-0',
+      score: 85.6,
+      details: { msproc: 80.2, classic: 86.0, filament: 86.0, randcam: 75.1, pnp: 91.6, pnp_next_to: 90.9, pnp_color: 92.1, open: 71.5, close: 97.4, overall: 85.6 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): silos-0 + GPT-6.1-Sol (9/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: —). Source link: https://github.com/tabtabtabai/silos-0.',
+    },
+    {
+      modelId: 'veriskill-gemini-er',
+      score: 65.1,
+      details: { pick: 85.5, pick_place: 80.4, msproc: 80.4, classic: 65.6, filament: 64.0, randcam: 61.6, pnp: 66.0, pnp_next_to: 53.5, pnp_color: 54.6, open: 58.2, close: 82.2, overall: 65.1 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): Veriskill + Gemini-ER (9/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: ID).',
+    },
+    {
+      modelId: 'cosmic-gemini-er',
+      score: 54.1,
+      details: { pick: 62.6, pick_place: 44.7, msproc: 61.1, classic: 51.5, filament: 49.1, randcam: 53.0, pnp: 40.7, pnp_next_to: 43.3, pnp_color: 41.7, open: 58.5, close: 87.9, overall: 54.1 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): Cosmic + Gemini-ER (9/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: —). Source link: https://www.geodesicos.com/technology.html.',
+    },
+    {
+      modelId: 'veriskill-qwen3.8-27b',
+      score: 53.6,
+      details: { pick: 74.0, pick_place: 67.3, msproc: 69.7, classic: 56.6, filament: 53.6, randcam: 46.1, pnp: 52.5, pnp_next_to: 45.3, pnp_color: 47.1, open: 41.6, close: 69.7, overall: 53.6 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): Veriskill + Qwen3.8-27B (9/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: ID).',
+    },
+    {
+      modelId: 'molmobot',
+      score: 49.8,
+      details: { pick: 92.0, msproc: 93.5, classic: 66.8, filament: 64.0, randcam: 63.7, pnp: 66.5, pnp_next_to: 26.4, pnp_color: 67.8, overall: 49.8 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): MolmoBot (7/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: ID). Tested February 22, 2026. Source link: https://allenai.github.io/MolmoBot.',
+    },
+    {
+      modelId: 'zoeinside-vla',
+      score: 49.5,
+      details: { msproc: 74.8, classic: 51.8, filament: 55.9, randcam: 45.5, pnp: 37.8, pnp_next_to: 21.2, pnp_color: 36.2, open: 36.6, close: 85.7, overall: 49.5 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): ZoeInside-VLA (9/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real).',
+    },
+    {
+      modelId: 'molmobot-f3',
+      score: 48.5,
+      details: { pick: 91.9, msproc: 91.3, classic: 63.8, filament: 59.0, randcam: 62.7, pnp: 65.4, pnp_next_to: 28.4, pnp_color: 66.1, overall: 48.5 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): MolmoBot-f3 (7/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: ID). Tested February 22, 2026. Source link: https://allenai.github.io/MolmoBot.',
+    },
+    {
+      modelId: 'phoenix',
+      score: 48.0,
+      details: { pick: 73.7, pick_place: 43.8, msproc: 72.6, classic: 58.6, filament: 56.8, randcam: 58.1, pnp: 44.4, pnp_next_to: 10.8, pnp_color: 43.9, open: 37.3, close: 50.0, overall: 48.0 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): Phoenix + Gemini-ER (9/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: —).',
+    },
+    {
+      modelId: 'molmobot-img',
+      score: 47.9,
+      details: { pick: 92.8, msproc: 92.2, classic: 63.5, filament: 61.4, randcam: 62.1, pnp: 62.9, pnp_next_to: 21.0, pnp_color: 67.8, overall: 47.9 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): MolmoBot-Img (7/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: ID). Tested February 22, 2026. Source link: https://allenai.github.io/MolmoBot.',
+    },
+    {
+      modelId: 'cosmos3',
+      score: 39.0,
+      details: { pick: 65.5, pick_place: 35.2, msproc: 66.5, classic: 32.3, filament: 32.2, randcam: 25.7, pnp: 26.0, pnp_next_to: 22.9, pnp_color: 34.3, open: 32.0, close: 79.1, overall: 39.0 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): Cosmos3-Nano-Policy (9/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real). Tested June 8, 2026. Source link: https://huggingface.co/nvidia/Cosmos3-Nano-Policy-DROID.',
+    },
+    {
+      modelId: 'wall-oss-0.5',
+      score: 38.5,
+      details: { pick: 73.8, pick_place: 46.0, msproc: 78.4, classic: 47.9, filament: 47.2, randcam: 30.1, pnp: 13.8, pnp_next_to: 15.9, pnp_color: 18.3, open: 16.8, close: 78.5, overall: 38.5 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): WALL-OSS-0.5 (9/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real). Source link: https://arxiv.org/pdf/2509.11766.',
+    },
+    {
+      modelId: 'molmobot-pi0',
+      score: 32.5,
+      details: { pick: 64.0, msproc: 66.2, classic: 35.7, filament: 33.3, randcam: 39.8, pnp: 46.6, pnp_next_to: 24.5, pnp_color: 46.2, overall: 32.5 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): MolmoBot-π₀ (7/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: ID). Tested February 22, 2026. Source link: https://allenai.github.io/MolmoBot.',
+    },
+    {
+      modelId: 'pi0.5-molmobot-ft',
+      score: 28.0,
+      details: { msproc: 48.0, classic: 28.3, filament: 25.8, randcam: 29.7, pnp: 43.5, pnp_next_to: 28.7, pnp_color: 48.2, overall: 28.0 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): π₀.₅-MolmoBot-FT (7/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: ID). Tested February 22, 2026. Source link: https://allenai.github.io/MolmoBot.',
+    },
+    {
+      modelId: 'prts-droid',
+      score: 27.8,
+      details: { pick: 53.8, pick_place: 27.7, msproc: 47.5, classic: 18.1, filament: 20.5, randcam: 21.6, pnp: 17.4, pnp_next_to: 19.0, pnp_color: 18.2, open: 12.0, close: 76.3, overall: 27.8 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): PRTS-Droid (9/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real). Source link: https://github.com/TeleHuman/PRTS.',
+    },
+    {
+      modelId: 'molmoact2',
+      score: 25.9,
+      details: { pick: 48.3, pick_place: 23.3, msproc: 43.4, classic: 20.5, filament: 21.9, randcam: 11.1, pnp: 15.6, pnp_next_to: 18.5, pnp_color: 19.3, open: 11.7, close: 71.3, overall: 25.9 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): MolmoAct2 DROID (9/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real). Tested May 2, 2026. Source link: https://allenai.org/blog/molmoact2.',
+    },
+    {
+      modelId: 'psi-r2',
+      score: 22.8,
+      details: { pick: 73.1, pick_place: 41.5, msproc: 50.2, classic: 23.4, filament: 25.8, randcam: 27.2, pnp: 2.6, pnp_next_to: 2.9, pnp_color: 1.5, open: 9.0, close: 62.2, overall: 22.8 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): Psi-R2 (9/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real). Tested April 6, 2026. Source link: https://cypypccpy.github.io/tech-blog.github.io/.',
+    },
+    {
+      modelId: 'echopolicy-0',
+      score: 17.9,
+      details: { pick: 84.7, pick_place: 55.6, open: 70.2, close: 91.3, overall: 17.9 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): EchoPolicy-0 + Gemini-3.8-Flash (2/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real). Source link: https://huggingface.co/datasets/ddffwyb/EchoPolicy-0-MolmoSpaces-eval/tree/v25-eval-20261011.',
+    },
+    {
+      modelId: 'pi0.5',
+      score: 17.8,
+      details: { pick: 36.4, pick_place: 13.6, msproc: 18.1, classic: 6.4, filament: 7.0, randcam: 8.0, pnp: 12.0, pnp_next_to: 10.2, pnp_color: 10.4, open: 22.7, close: 65.1, overall: 17.8 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): π₀.₅ DROID (9/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Mixed). Tested February 22, 2026. Source link: https://www.pi.website/blog/pi05.',
+    },
+    {
+      modelId: 'awomo-0.5v',
+      score: 16.5,
+      details: { pick: 86.4, pick_place: 58.9, open: 62.4, close: 86.0, overall: 16.5 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): Awomo-0.5V (2/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real).',
+    },
+    {
+      modelId: 'awomo-0.5i',
+      score: 15.2,
+      details: { pick: 84.5, pick_place: 71.0, open: 49.3, close: 87.2, overall: 15.2 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): Awomo-0.5I (2/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real).',
+    },
+    {
+      modelId: 'magicbrain-qwen3.7-plus',
+      score: 12.3,
+      details: { pick: 94.4, pick_place: 84.7, open: 27.7, close: 82.7, overall: 12.3 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): MagicBrain + Qwen3.7-Plus (2/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real). Source link: https://www.magiclab.top/en/news/65.',
+    },
+    {
+      modelId: 'primer0',
+      score: 12.1,
+      details: { pick: 77.5, pick_place: 54.6, open: 27.8, close: 81.3, overall: 12.1 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): PrimeR0 (2/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real). Source link: https://www.lumosbot.tech.',
+    },
+    {
+      modelId: 'pat-qwen3.8-27b',
+      score: 11.5,
+      details: { pick: 51.7, pick_place: 31.3, open: 22.4, close: 81.3, overall: 11.5 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): PAT + Qwen3.8-27B (2/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: ID). Source link: https://huggingface.co/datasets/juyil/PAT-leaderboard-results.',
+    },
+    {
+      modelId: 'vana-policy',
+      score: 10.7,
+      details: { pick: 59.7, pick_place: 36.1, open: 35.1, close: 60.8, overall: 10.7 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): Vana-Policy (2/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real).',
+    },
+    {
+      modelId: 'lap-vla',
+      score: 10.1,
+      details: { pick: 24.9, pick_place: 6.6, msproc: 19.4, classic: 2.4, filament: 3.1, randcam: 2.7, pnp: 1.6, pnp_next_to: 3.4, pnp_color: 1.5, open: 11.4, close: 45.9, overall: 10.1 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): LAP-VLA (9/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real). Tested March 21, 2026. Source link: https://lap-vla.github.io/.',
+    },
+    {
+      modelId: 'cap-close-gemini-er',
+      score: 9.3,
+      details: { close: 83.8, overall: 9.3 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): CAP_close + Gemini-ER (1/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real). Tested February 20, 2026. Source link: https://cap-policy.github.io/.',
+    },
+    {
+      modelId: 'pat-robolab-qwen3.8-27b',
+      score: 8.9,
+      details: { pick: 42.4, pick_place: 24.7, open: 17.0, close: 63.0, overall: 8.9 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): PAT-RoboLab + Qwen3.8-27B (2/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real). Source link: https://huggingface.co/datasets/juyil/PAT-leaderboard-results.',
+    },
+    {
+      modelId: 'tgqwen',
+      score: 8.4,
+      details: { pick: 74.8, msproc: 75.4, overall: 8.4 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): TGQWEN (1/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: —).',
+    },
+    {
+      modelId: 'pi0',
+      score: 7.1,
+      details: { pick: 16.2, pick_place: 12.5, open: 11.0, close: 53.1, overall: 7.1 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): π₀ DROID (2/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Mixed). Tested February 24, 2026. Source link: https://www.pi.website/blog/pi0.',
+    },
+    {
+      modelId: 'cap-pick-gemini-er',
+      score: 6.2,
+      details: { pick: 55.4, msproc: 55.4, overall: 6.2 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): CAP_pick + Gemini-ER (1/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real). Tested February 20, 2026. Source link: https://cap-policy.github.io/.',
+    },
+    {
+      modelId: 'pi0fast',
+      score: 5.5,
+      details: { pick: 22.0, pick_place: 10.9, open: 11.1, close: 38.6, overall: 5.5 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): π₀-FAST DROID (2/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Mixed). Tested February 23, 2026. Source link: https://www.pi.website/research/fast.',
+    },
+    {
+      modelId: 'cap-open-gemini-er',
+      score: 4.7,
+      details: { open: 41.9, overall: 4.7 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): CAP_open + Gemini-ER (1/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: Real). Tested February 20, 2026. Source link: https://cap-policy.github.io/.',
+    },
+    {
+      modelId: 'x-vla',
+      score: 0.9,
+      details: { msproc: 3.3, classic: 0.5, filament: 0.7, randcam: 0.8, pnp: 0.1, pnp_next_to: 1.9, pnp_color: 0.9, overall: 0.9 },
+      notes: 'Official MolmoSpaces leaderboard snapshot (https://molmospaces.allen.ai/leaderboard): X-VLA (7/9 default-view tasks evaluated; missing tasks count as 0 in the 9-task mean; Data Source: —). Source link: https://thu-air-dream.github.io/X-VLA/.',
     },
   ],
 };
@@ -1681,6 +1899,20 @@ export const OBJECT_CENTRIC_RESIDUAL_REAL_WORLD: Benchmark = {
       score: 76,
       details: { avg_success: 76, cube_lift: 85, pick_and_place: 80, stack_cube: 75, close_drawer: 100, stand_cup_up: 40 },
       notes: 'Primary source: https://arxiv.org/html/2606.18953v1, abstract and Table 1; official project page: https://www.microsoft.com/en-us/research/articles/object-centric-residual-rl/. The simulation-trained object-centric residual raises average real-robot success from 42% (base VLA) to 76% zero-shot across five tasks on a Franka Research 3 robot. Table 1 reports +Residual success rates of Cube Lift 17/20 (85%), Pick-and-Place 16/20 (80%), Stack Cube 15/20 (75%), Close Drawer 20/20 (100%), and Stand Cup Up 8/20 (40%). The residual is trained only in simulation and the result uses a paper-defined real-robot task suite, so it is not directly comparable to simulation benchmarks or rows using different VLA weights, robot hardware, or adaptation protocols.'
+    },
+  ],
+};
+
+const ROBO_LAB: Benchmark = {
+  ...GENERATED_ROBO_LAB,
+  lastUpdated: '2026-12-09',
+  scores: [
+    ...GENERATED_ROBO_LAB.scores,
+    {
+      modelId: 'ash-droid',
+      score: 41.8,
+      details: { simple: 43.6, moderate: 43.1, complex: 32.4 },
+      notes: 'Primary source: https://huggingface.co/MultiverseComputingCAI/Ash-DROID (Model Card, Evaluation / Ash-Droid on RoboLab) and https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model. Evaluated on 120 RoboLab tasks × 10 episodes (502/1,200 = 41.8%; 95% Clopper-Pearson interval 39.0–44.7%) with horizon 15 and one task per Isaac Sim 6.0.1 process on an RTX 5080 (zero RoboLab training data; RoboLab was not used for checkpoint selection). For paired comparison under the same harness conventions, our run of original π0.5 (DROID) scored 30.6% (vs NVIDIA\'s published 28.0% on Isaac Sim 5.x). Reported directly in this registry alongside the upstream RoboLab JSON snapshot.',
     },
   ],
 };
