@@ -36,7 +36,7 @@ export const LIBERO: Benchmark = {
     { id: 'object', name: 'LIBERO-Object', higherIsBetter: true, format: 'percentage' },
     { id: 'spatial', name: 'LIBERO-Spatial', higherIsBetter: true, format: 'percentage' },
   ],
-  lastUpdated: '2026-11-30',
+  lastUpdated: '2026-12-12',
   scores: [
     {
       modelId: 'lara-vla',
@@ -205,6 +205,12 @@ export const LIBERO: Benchmark = {
       score: 90.9,
       details: { goal: 94.4, object: 95.3, spatial: 83.0 },
       notes: 'Primary sources: https://arxiv.org/html/2604.02965, Table 1 and Sections 4.1-4.3; official repository: https://github.com/edsad122/SV-VLA; benchmark: https://lifelong-robot-learning.github.io/LIBERO/. SV-VLA uses a frozen OpenVLA-OFT heavy VLA with macro-action chunk K=64 and a learned verifier with light chunk K=8; it reports success rates (%) of Goal 94.4, Object 95.3, and Spatial 83.0, averaging 90.9% across the three reported suites, with 2.17x inference speed-up relative to the K=8 open-loop baseline. This is a verifier/inference-policy result rather than a separately pretrained VLA checkpoint and reports no LIBERO-Long score, so it is not directly comparable to standard four-suite model rows.'
+    },
+    {
+      modelId: 'camuva-libero-lora',
+      score: 99.7,
+      details: { goal: 99.8, long: 99.2, object: 100.0, spatial: 99.8 },
+      notes: 'One CamUVA checkpoint fine-tuned with 2% LoRA on 2,000 demonstrations from all four original LIBERO suites. The policy succeeded in 1,994 of 2,000 episodes across 40 tasks with 50 fixed initial states each.'
     },
   ],
 };

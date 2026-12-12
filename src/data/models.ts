@@ -7,6 +7,13 @@ import { ROBOLAB_MODELS } from './robolab';
 import { ROBODOJO_MODELS } from './robodojo';
 
 export const MODELS: Record<string, ModelEntry> = {
+    'camuva-libero-lora': {
+        id: 'camuva-libero-lora',
+        name: 'CamUVA (LIBERO LoRA)',
+        organization: 'NVIDIA, Stanford University',
+        modelSize: '16b',
+        dateAdded: '2026-12-12',
+    },
     'camuva-sim': {
         id: 'camuva-sim',
         name: 'CamUVA (simulation fine-tune)',
