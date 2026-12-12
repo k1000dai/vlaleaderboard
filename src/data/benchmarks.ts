@@ -36,7 +36,7 @@ export const LIBERO: Benchmark = {
     { id: 'object', name: 'LIBERO-Object', higherIsBetter: true, format: 'percentage' },
     { id: 'spatial', name: 'LIBERO-Spatial', higherIsBetter: true, format: 'percentage' },
   ],
-  lastUpdated: '2026-11-30',
+  lastUpdated: '2026-12-12',
   scores: [
     {
       modelId: 'lara-vla',
@@ -205,6 +205,12 @@ export const LIBERO: Benchmark = {
       score: 90.9,
       details: { goal: 94.4, object: 95.3, spatial: 83.0 },
       notes: 'Primary sources: https://arxiv.org/html/2604.02965, Table 1 and Sections 4.1-4.3; official repository: https://github.com/edsad122/SV-VLA; benchmark: https://lifelong-robot-learning.github.io/LIBERO/. SV-VLA uses a frozen OpenVLA-OFT heavy VLA with macro-action chunk K=64 and a learned verifier with light chunk K=8; it reports success rates (%) of Goal 94.4, Object 95.3, and Spatial 83.0, averaging 90.9% across the three reported suites, with 2.17x inference speed-up relative to the K=8 open-loop baseline. This is a verifier/inference-policy result rather than a separately pretrained VLA checkpoint and reports no LIBERO-Long score, so it is not directly comparable to standard four-suite model rows.'
+    },
+    {
+      modelId: 'camuva-libero-lora',
+      score: 99.7,
+      details: { goal: 99.8, long: 99.2, object: 100.0, spatial: 99.8 },
+      notes: 'One CamUVA checkpoint fine-tuned with 2% LoRA on 2,000 demonstrations from all four original LIBERO suites. The policy succeeded in 1,994 of 2,000 episodes across 40 tasks with 50 fixed initial states each.'
     },
   ],
 };
@@ -495,7 +501,7 @@ export const LIBERO_PRO: Benchmark = {
     { id: 'obj_task', name: 'Object (Task)', higherIsBetter: true, format: 'decimal' },
     { id: 'obj_env', name: 'Object (Env)', higherIsBetter: true, format: 'decimal' },
   ],
-  lastUpdated: '2025-12-19',
+  lastUpdated: '2026-12-12',
   scores: [
     {
       modelId: 'pi0.5',
@@ -557,6 +563,17 @@ export const LIBERO_PRO: Benchmark = {
       score: 0.438,
       details: { obj_pos: 0.61, obj_task: 0.63, goal_pos: 0.43, goal_task: 0.36, spatial_pos: 0.29, spatial_task: 0.31 },
       notes: 'Primary source: https://arxiv.org/html/2606.19419v1, Table 1 and Sections 4.2–4.3; official project page: https://Playful-RATs.github.io; official repository: https://github.com/Playful-RATs/rats; benchmark definition: https://github.com/Zxy-MLlab/LIBERO-PRO. RATs reports LIBERO-PRO success rates (%) of Object Pos 61, Object Task 63, Goal Pos 43, Goal Task 36, Spatial Pos 29, and Spatial Task 31, with a six-split average of 43.8. The paper evaluates 10 tasks per split with 10 trials per task (600 reported rollouts); percentages are stored as fractions to match this registry. This row covers the six Pos/Task splits reported in the paper and is not directly comparable to legacy rows that include the full 20-column LIBERO-PRO schema or use different test-time systems.'
+    },
+    {
+      modelId: 'camuva-sim',
+      score: 0.72275,
+      details: {
+        goal_obj: 0.718, goal_pos: 0.498, goal_sem: 0.990, goal_task: 0.594,
+        spatial_obj: 0.836, spatial_pos: 0.652, spatial_sem: 0.956, spatial_task: 0.684,
+        l10_obj: 0.686, l10_pos: 0.482, l10_sem: 0.992, l10_task: 0.320,
+        obj_obj: 0.806, obj_pos: 0.850, obj_sem: 0.998, obj_task: 0.502
+      },
+      notes: '5,782/8,000 successes. Mean of 16 cells across four suites and Obj, Pos, Sem and Task, using the BDDL instruction throughout. Env was not evaluated. The evaluation combines two runs of the same checkpoint and is not directly comparable to results with different splits or prompts.'
     },
   ],
 };
