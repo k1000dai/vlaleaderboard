@@ -1157,6 +1157,35 @@ export const MODELS: Record<string, ModelEntry> = {
         description: 'A lightweight verifier that monitors long action chunks from a frozen heavy VLA and triggers replanning when execution deviates.',
         dateAdded: '2026-11-30',
     },
+    'wm4vla-plus': {
+        id: 'wm4vla-plus',
+        name: 'WM4VLA+ (π0.5)',
+        organization: 'Tsinghua University',
+        paper: {
+            title: 'Real-Time VLAs with World Model Foresight',
+            authors: [
+                'Kangye Ji',
+                'Lei Bai',
+                'Huanan Liu',
+                'Ye Li',
+                'Hanyun Cui',
+                'Liuyang Song',
+                'Chenglei Wu',
+                'Hongbo Zhang',
+                'Yuan Meng',
+                'Zhi Wang',
+            ],
+            venue: 'AAAI',
+            year: 2027,
+            arxivId: '2612.17132',
+        },
+        githubUrl: 'https://github.com/ky-ji/WM4VLA',
+        websiteUrl: 'https://wm4vla.github.io/',
+        huggingfaceUrl: 'https://huggingface.co/Kerwin0001/WM4VLA',
+        isOpenSource: true,
+        description: 'Execution-aligned asynchronous VLA control combining a 31.3 ms 1-step skip-dynamics visual world model (Cosmos-Predict2.5-2B) with a forecast-adapted π0.5 policy.',
+        dateAdded: '2026-12-16',
+    },
 };
 
 // Merge auto-generated RoboLab and RoboDojo models. Hand-maintained entries above always win.
