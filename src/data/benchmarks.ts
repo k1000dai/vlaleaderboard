@@ -337,10 +337,16 @@ export const META_WORLD: Benchmark = {
     { id: 'hard', name: 'Hard', higherIsBetter: true, format: 'percentage' },
     { id: 'very_hard', name: 'Very Hard', higherIsBetter: true, format: 'percentage' },
   ],
-  lastUpdated: '2025-12-19',
+  lastUpdated: '2026-12-16',
   scores: [
     { modelId: 'pi0(Flow-Noise)', score: 85.8, details: { easy: 91.1, medium: 81.8, hard: 78.3, very_hard: 92.0 } },
     { modelId: 'pi0.5(Flow-SDE)', score: 70.7, details: { easy: 86.4, medium: 55.5, hard: 75.0, very_hard: 66.0 } },
+    {
+      modelId: 'wm4vla-plus',
+      score: 67.06,
+      details: { easy: 77.98, medium: 58.48, hard: 74.44, very_hard: 57.33 },
+      notes: 'Primary sources: https://arxiv.org/html/2612.17132 (Tables 12 and 24); official repository: https://github.com/ky-ji/WM4VLA; checkpoints: https://huggingface.co/Kerwin0001/WM4VLA. WM4VLA+ adapts π0.5 on offline forecasts from a 31.3 ms 1-step distilled Cosmos-Predict2.5-2B world model and evaluates asynchronous real-time execution across all 50 Meta-World MT50 tasks (3 seeds, 10 trials/task). Shown is the d=1 VLA inference-delay setting (Easy 77.98%, Medium 58.48%, Hard 74.44%, Very Hard 57.33%, difficulty-balanced macro avg 67.06%, vs. 62.67% for the no-delay π0.5 base reference; d=2/3/4 macro avgs are 65.65/60.99/58.95%). Because this is an asynchronous delayed-execution evaluation protocol rather than synchronous zero-delay execution, it is not directly comparable to synchronous rows.',
+    },
     { modelId: 'smolvla-0.45b', score: 57.3, details: { easy: 82.5, medium: 41.8, hard: 45.0, very_hard: 60.0 } },
     { modelId: 'smolvla-0.45b', score: 57.3, details: { easy: 82.5, medium: 41.8, hard: 45.0, very_hard: 60.0 } },
     { modelId: 'pi0', score : 50.5, details: {easy : 80.4, medium:40.9, hard : 36.7, very_hard: 44.0},
