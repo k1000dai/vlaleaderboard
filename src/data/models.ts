@@ -1157,6 +1157,22 @@ export const MODELS: Record<string, ModelEntry> = {
         description: 'A lightweight verifier that monitors long action chunks from a frozen heavy VLA and triggers replanning when execution deviates.',
         dateAdded: '2026-11-30',
     },
+    'airdive-joint': {
+        id: 'airdive-joint',
+        name: 'AirDive Joint (RGB-D)',
+        organization: 'NTU, Shanghai AI Lab, Dalian University of Technology, HKU, Beijing Jiaotong University',
+        paper: {
+            title: 'AirDive: Selective Corrections for Frozen Robot Policies',
+            authors: ['Ziying Song', 'Wanshui Gan', 'Lei Yang', 'Lin Liu', 'Zirui Li', 'Yangang Ren', 'Haibao Yu', 'Caiyan Jia', 'Chen Lv'],
+            year: 2026,
+            url: 'https://modaxiansheng.github.io/AirDive/papers/AirDive-20261229.pdf',
+        },
+        githubUrl: 'https://github.com/modaxiansheng/AirDive',
+        websiteUrl: 'https://modaxiansheng.github.io/AirDive/',
+        isOpenSource: true,
+        description: 'Program-based policy with a frozen text ranker and hand-written skills operating on calibrated RGB-D observations.',
+        dateAdded: '2026-12-30',
+    },
 };
 
 // Merge auto-generated RoboLab and RoboDojo models. Hand-maintained entries above always win.
