@@ -508,6 +508,109 @@ export const SIMPLER_ENV: Benchmark = {
 };
 
 // ============================================
+// LIBERO-Plus
+// ============================================
+export const LIBERO_PLUS: Benchmark = {
+  id: 'libero-plus',
+  name: 'LIBERO-Plus',
+  shortName: 'LIBERO-Plus',
+  description: 'Success on 10,030 variants of 40 LIBERO tasks across seven perturbation types. Each variant receives one trial. Overall gives each variant equal weight. Training exposure, sensors and camera calibration vary by policy.',
+  category: 'multi-task',
+  websiteUrl: 'https://sylvestf.github.io/LIBERO-plus/',
+  githubUrl: 'https://github.com/sylvestf/LIBERO-plus',
+  paper: {
+    title: 'LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models',
+    authors: ['Senyu Fei', 'Siyin Wang', 'Junhao Shi', 'Zihao Dai', 'Jikun Cai', 'Pengfang Qian', 'Li Ji', 'Xinzhe He', 'Shiduo Zhang', 'Zhaoye Fei', 'Jinlan Fu', 'Jingjing Gong', 'Xipeng Qiu'],
+    year: 2025,
+    arxivId: '2510.13626',
+  },
+  datasetUrls: {
+    rlds: 'https://huggingface.co/datasets/Sylvest/libero_plus_rlds',
+    lerobot: 'https://huggingface.co/datasets/Sylvest/libero_plus_lerobot',
+    other: 'https://huggingface.co/datasets/Sylvest/LIBERO-plus',
+  },
+  metrics: [
+    { id: 'avg', name: 'Overall', higherIsBetter: true, format: 'percentage' },
+    { id: 'camera', name: 'Camera', higherIsBetter: true, format: 'percentage' },
+    { id: 'robot', name: 'Robot', higherIsBetter: true, format: 'percentage' },
+    { id: 'language', name: 'Language', higherIsBetter: true, format: 'percentage' },
+    { id: 'light', name: 'Light', higherIsBetter: true, format: 'percentage' },
+    { id: 'background', name: 'Background', higherIsBetter: true, format: 'percentage' },
+    { id: 'noise', name: 'Noise', higherIsBetter: true, format: 'percentage' },
+    { id: 'layout', name: 'Layout', higherIsBetter: true, format: 'percentage' },
+  ],
+  scores: [
+    {
+      modelId: 'motubrain-2',
+      score: 95.1,
+      details: { camera: 94.5, robot: 94.2, language: 93.4, light: 99.8, background: 98.3, noise: 97.3, layout: 90.2 },
+      notes: 'Technical report Table 13, evaluation guide snapshot 2026-12-30. 9,538/10,030. Four denoising steps. Teacher fine-tuning and student distillation used 1,712 Fast-WAM LIBERO demonstrations. https://github.com/shengshu-ai/Motubrain-2.0/blob/4e09f5c552a42aff0e3bb9af76381f7471e41aa0/docs/benchmarks/evaluation.md#L74-L94',
+    },
+    {
+      modelId: 'airdive-plus',
+      score: 94.18,
+      details: { camera: 90.18, robot: 96.9, language: 91.41, light: 98.95, background: 100.0, noise: 97.44, layout: 87.28 },
+      notes: 'Scripted RGB-D controller v545. Seed 7, 9,446/10,030. The simulator supplies exact depth and updated camera calibration. Reset reduces the robot offsets. Development used 1,798 episodes and version selection used 100 included starts. AirDive v1 (2026-12-30), Table 79 https://arxiv.org/html/2612.47757v1#A11.T79 and https://github.com/modaxiansheng/AirDive/blob/93a88a60a223427cefc5856d16dcbde6f47718af/controllers/libero_plus/README.md#L3-L30',
+    },
+    {
+      modelId: 'openvla-oft',
+      score: 69.6,
+      details: { camera: 56.4, robot: 31.9, language: 79.5, light: 88.7, background: 93.3, noise: 75.8, layout: 74.2 },
+      notes: 'LIBERO-Plus v3, Table 2 (2025-12-26). https://arxiv.org/html/2510.13626v3#S6.T2',
+    },
+    {
+      modelId: 'ript-vla',
+      score: 68.4,
+      details: { camera: 55.2, robot: 31.2, language: 77.6, light: 88.4, background: 91.6, noise: 73.5, layout: 74.2 },
+      notes: 'LIBERO-Plus v3, Table 2 (2025-12-26). Language and light follow Table 2 and README. Table 10 has 77.5 and 88.3. https://arxiv.org/html/2510.13626v3#S6.T2',
+    },
+    {
+      modelId: 'openvla-oft-mix',
+      score: 67.9,
+      details: { camera: 55.6, robot: 21.7, language: 81.0, light: 92.7, background: 91.0, noise: 78.6, layout: 68.7 },
+      notes: 'LIBERO-Plus v3, Table 2 (2025-12-26). Mixed fine-tuning on four original LIBERO suites. https://arxiv.org/html/2510.13626v3#S6.T2',
+    },
+    {
+      modelId: 'pi0fast',
+      score: 61.6,
+      details: { camera: 65.1, robot: 21.6, language: 61.0, light: 73.2, background: 73.2, noise: 74.4, layout: 68.8 },
+      notes: 'LIBERO-Plus v3, Table 2 (2025-12-26). LIBERO checkpoint. https://arxiv.org/html/2510.13626v3#S6.T2',
+    },
+    {
+      modelId: 'openvla-oft-no-wrist',
+      score: 55.8,
+      details: { camera: 10.4, robot: 38.7, language: 70.5, light: 76.8, background: 93.6, noise: 49.9, layout: 69.9 },
+      notes: 'LIBERO-Plus v3, Table 2 (2025-12-26). No wrist camera. Table 2 and README report 38.7 for robot, Table 10 has 38.6. https://arxiv.org/html/2510.13626v3#S6.T2',
+    },
+    {
+      modelId: 'pi0',
+      score: 53.6,
+      details: { camera: 13.8, robot: 6.0, language: 58.8, light: 85.0, background: 81.4, noise: 79.0, layout: 68.9 },
+      notes: 'LIBERO-Plus v3, Table 2 (2025-12-26). LIBERO checkpoint. Layout is 68.9 in Table 2 and README, 68.8 in Table 10. https://arxiv.org/html/2510.13626v3#S6.T2',
+    },
+    {
+      modelId: 'nora',
+      score: 39.0,
+      details: { camera: 2.2, robot: 37.0, language: 65.1, light: 45.7, background: 58.6, noise: 12.8, layout: 62.1 },
+      notes: 'LIBERO-Plus v3, Table 2 (2025-12-26). https://arxiv.org/html/2510.13626v3#S6.T2',
+    },
+    {
+      modelId: 'worldvla',
+      score: 25.0,
+      details: { camera: 0.1, robot: 27.9, language: 41.6, light: 43.7, background: 17.1, noise: 10.9, layout: 38.0 },
+      notes: 'LIBERO-Plus v3, Table 2 (2025-12-26). https://arxiv.org/html/2510.13626v3#S6.T2',
+    },
+    {
+      modelId: 'openvla',
+      score: 15.6,
+      details: { camera: 0.8, robot: 3.5, language: 23.0, light: 8.1, background: 34.8, noise: 15.2, layout: 28.5 },
+      notes: 'LIBERO-Plus v3, Table 2 (2025-12-26). https://arxiv.org/html/2510.13626v3#S6.T2',
+    },
+  ],
+  lastUpdated: '2027-01-01',
+};
+
+// ============================================
 // LIBERO-PRO
 // ============================================
 export const LIBERO_PRO: Benchmark = {
@@ -1757,6 +1860,7 @@ export const ALL_BENCHMARKS: Benchmark[] = [
   ROBOTWIN,
   SIMPLER_ENV,
   LIBERO_PRO,
+  LIBERO_PLUS,
   BEHAVIOR,
   ROBOCHALLENGE,
   KNOW_YOUR_CAMERA,
