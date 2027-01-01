@@ -216,6 +216,57 @@ export const LIBERO: Benchmark = {
 };
 
 // ============================================
+// LIBERO-90 (in-suite)
+// ============================================
+export const LIBERO_90: Benchmark = {
+  id: 'libero-90',
+  name: 'LIBERO-90 (in-suite)',
+  shortName: 'LIBERO-90',
+  description: 'Closed-loop success on the 90 pretraining tasks of LIBERO-100. Each run covers 50 starts per task. Policies may train or develop skills on these tasks. Inputs, step limits and seed counts vary by paper.',
+  category: 'multi-task',
+  paper: {
+    title: 'LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning',
+    authors: ['Bo Liu', 'et al.'],
+    venue: 'NeurIPS',
+    year: 2023,
+    arxivId: '2306.03310',
+  },
+  websiteUrl: 'https://lifelong-robot-learning.github.io/LIBERO/',
+  githubUrl: 'https://github.com/Lifelong-Robot-Learning/LIBERO',
+  metrics: [
+    { id: 'avg', name: 'Avg. Success', higherIsBetter: true, format: 'percentage' },
+  ],
+  lastUpdated: '2027-01-01',
+  scores: [
+    {
+      modelId: 'OpenVLA-OFT (RLinf-GRPO)',
+      score: 98.12,
+      notes: 'Unified policy trained on 130 tasks. Three seeds, 50 trials per task. The LIBERO-90 column gives 98.12% in RLinf-VLA v3 (2026-08-12), Table I(b) https://arxiv.org/html/2510.06710v3#S5.T1.st2',
+    },
+    {
+      modelId: 'slova',
+      score: 95.7,
+      notes: 'Trained from scratch on LIBERO-90. Three seeds with the 50 provided initial states per task. SLOVA v1 (2026-12-22), Table II https://arxiv.org/html/2612.36421v1#S4.T2',
+    },
+    {
+      modelId: 'airdive-libero90',
+      score: 93.27,
+      notes: 'The frozen RGB-D program solved 4,197/4,500 starts with ten settling steps and up to 520 control steps. The denominator includes 58 zero-step failures, development indices 10–14 and continuation checks on 15–16. AirDive v1 (2026-12-30), Tables 78 and 151 https://arxiv.org/html/2612.47757v1#A11.T78 and records at https://github.com/modaxiansheng/AirDive/blob/93a88a60a223427cefc5856d16dcbde6f47718af/experiments/coverage/libero90.csv',
+    },
+    {
+      modelId: 'lafm',
+      score: 93,
+      notes: 'The 0.11B policy used 3,959 demonstrations. Three seeds, 50 trials per task. LAFM v1 (2026-06-22), Table 3 https://arxiv.org/html/2606.23420v1#S3.T3',
+    },
+    {
+      modelId: 'hint-wam',
+      score: 85.18,
+      notes: 'Post-trained on LIBERO-90. Evaluation used 50 fixed starts per task. HINT-WAM v1 (2026-11-18), Table 1 and Appendix G https://arxiv.org/html/2611.24789v1#S4.T1',
+    },
+  ],
+};
+
+// ============================================
 // CALVIN
 // ============================================
 export const CALVIN: Benchmark = {
@@ -1699,6 +1750,7 @@ export const ALL_BENCHMARKS: Benchmark[] = [
   CONRFT_REAL_WORLD_TASKS,
   OBJECT_CENTRIC_RESIDUAL_REAL_WORLD,
   LIBERO,
+  LIBERO_90,
   CALVIN,
   VLABENCH,
   META_WORLD,

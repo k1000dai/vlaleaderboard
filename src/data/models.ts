@@ -1173,6 +1173,55 @@ export const MODELS: Record<string, ModelEntry> = {
         description: 'A frozen text ranker and scripted skills operate on calibrated RGB-D observations. The skills were developed with AI coding agents.',
         dateAdded: '2026-12-30',
     },
+    'slova': {
+        id: 'slova',
+        name: 'SLOVA',
+        paper: {
+            title: 'SLOVA: Multi-Task Policy Learning via Visual-Action Alignment for Separating Look-Alike Observations Whose Actions Differ',
+            authors: ['Yichen Wang', 'Yusei Shuto', 'Danilo Vasconcellos Vargas'],
+            year: 2026,
+            arxivId: '2612.36421',
+        },
+        dateAdded: '2027-01-01',
+    },
+    'airdive-libero90': {
+        id: 'airdive-libero90',
+        name: 'AirDive (LIBERO-90, RGB-D)',
+        paper: {
+            title: 'AirDive: Selective Corrections for Frozen Robot Policies',
+            authors: ['Ziying Song', 'Wanshui Gan', 'Lei Yang', 'Lin Liu', 'Zirui Li', 'Zhuoran Xu', 'Caiyan Jia', 'Chen Lv'],
+            year: 2026,
+            arxivId: '2612.47757',
+        },
+        dateAdded: '2027-01-01',
+        organization: 'Nanyang Technological University, Shanghai Artificial Intelligence Laboratory, Dalian University of Technology, PsiBot, Beijing Jiaotong University',
+        githubUrl: 'https://github.com/modaxiansheng/AirDive',
+        websiteUrl: 'https://modaxiansheng.github.io/AirDive/',
+        description: 'Frozen Qwen3.5-4B ranks geometric skill families. The LIBERO-90 program uses calibrated RGB-D and task-specific routines.',
+        isOpenSource: true,
+    },
+    'lafm': {
+        id: 'lafm',
+        name: 'LAFM',
+        paper: {
+            title: 'Flowing With Purpose: Latent Action Guided Flow Matching Policies For Robotic Manipulation',
+            authors: ['Bruno Machado', 'Alexandre Chapin', 'Emmanuel Dellandrea', 'Liming Chen'],
+            year: 2026,
+            arxivId: '2606.23420',
+        },
+        dateAdded: '2027-01-01',
+    },
+    'hint-wam': {
+        id: 'hint-wam',
+        name: 'HINT-WAM',
+        paper: {
+            title: 'HINT-WAM: Hindsight-Informed Training for World Action Models',
+            authors: ['Phuong Tuan Dat', 'Qi Li', 'Xinchao Wang'],
+            year: 2026,
+            arxivId: '2611.24789',
+        },
+        dateAdded: '2027-01-01',
+    },
 };
 
 // Merge auto-generated RoboLab and RoboDojo models. Hand-maintained entries above always win.
