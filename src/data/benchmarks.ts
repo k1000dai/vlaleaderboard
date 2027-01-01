@@ -419,6 +419,84 @@ export const ROBOTWIN: Benchmark = {
 };
 
 // ============================================
+// RoboTwin 2.0 (randomized, 250 episodes)
+// ============================================
+export const ROBOTWIN_RANDOMIZED_250: Benchmark = {
+  id: 'robotwin-randomized-250',
+  name: 'RoboTwin 2.0 (randomized, 250 episodes)',
+  shortName: 'RoboTwin · 250',
+  description: 'Paper results for 250 demo_randomized episodes across 50 tasks. Seed lists, instructions, training data and action budgets vary. The RPent list is one reference. Development runs are labeled. This setting is separate from the main RoboTwin table.',
+  iconEmoji: '🦾',
+  category: 'simulation',
+  paper: {
+    title: 'RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation',
+    authors: ['Tianxing Chen', 'Zanxin Chen', 'Baijun Chen', 'et al.'],
+    year: 2025,
+    arxivId: '2506.18088',
+  },
+  websiteUrl: 'https://robotwin-platform.github.io/',
+  datasetUrls: {
+    other: 'https://github.com/RLinf/RPent/blob/c2889077e36d47714245a81f04c0f5759c155001/components/sim/robotwin/eval/demo_randomized.json',
+  },
+  metrics: [
+    { id: 'randomized', name: 'Randomized SR (250)', higherIsBetter: true, format: 'percentage' },
+  ],
+  lastUpdated: '2027-01-01',
+  scores: [
+    {
+      modelId: 'rua-harness-astra',
+      score: 78.0,
+      notes: 'GPT-6 Astra in RUA-Harness, 100 turns. A separate reset gave 195/250. The common 249-episode subset scored 77.9%. RUA-R1 v2, Appendix C https://arxiv.org/html/2612.41437v2#A3.I1.i2',
+    },
+    {
+      modelId: 'airdive-robotwin',
+      score: 75.20,
+      notes: 'Development on these starts. Calibrated RGB-D, scripted skills and mostly seen instructions from RPent. 188/250 (75.20%), counting two interruptions as failures. AirDive v1, Table 72 https://arxiv.org/html/2612.47757v1#A11.T72 and https://github.com/modaxiansheng/AirDive/blob/93a88a60a223427cefc5856d16dcbde6f47718af/controllers/robotwin/README.md#L17-L26',
+    },
+    {
+      modelId: 'pyrua-lean-astra',
+      score: 69.2,
+      notes: 'Code with guides and LingBot-VLA, up to 40 calls. The authors replaced invalid seeds and reran service failures. PyRUA-Lean v2, Table 2 https://arxiv.org/html/2610.01939v2#S3.T2 and https://arxiv.org/html/2610.01939v2#A6',
+    },
+    {
+      modelId: 'pyrua-lean-astra-no-vla',
+      score: 68.8,
+      notes: 'Code with guides and no VLA primitive. Same starts as the full PyRUA-Lean run. PyRUA-Lean v2, Table 3 https://arxiv.org/html/2610.01939v2#S3.T3',
+    },
+    {
+      modelId: 'pyrua-tool-astra',
+      score: 60.0,
+      notes: 'Tool-calling arm with guides and LingBot-VLA in the PyRUA-Lean comparison. PyRUA-Lean v2, Table 2 https://arxiv.org/html/2610.01939v2#S3.T2',
+    },
+    {
+      modelId: 'harness-vla-cc',
+      score: 58.4,
+      notes: 'Clean-to-randomized transfer using task memory from a clean rollout and a frozen LingBot-VLA. Harness VLA v5, Table 6 https://arxiv.org/html/2607.08448v5#S3.T6',
+    },
+    {
+      modelId: 'harness-vla-codex',
+      score: 58.0,
+      notes: 'Clean-to-randomized transfer using task memory from a clean rollout and a frozen LingBot-VLA. Harness VLA v5, Table 6 https://arxiv.org/html/2607.08448v5#S3.T6',
+    },
+    {
+      modelId: 'midrobo-sft-hybrid',
+      score: 54.40,
+      notes: 'RGB-D code SFT, Dynamic-Hybrid inference, RT-250 column. The runner generates unseen instructions. MidRobo v1, Table 7 https://arxiv.org/html/2612.43021v1#S5.T7 and https://github.com/HumyuShi/MidRobo/blob/82a11854538e80e5fb3df11788710f3a54264882/harness/src/rua_harness/benches/robotwin/sim.py#L97-L108',
+    },
+    {
+      modelId: 'pyrua-lean-coder-v01-4b',
+      score: 52.4,
+      notes: 'The v0.1 planner trained on 45 LIBERO-PRO instances and used LingBot-VLA here. PyRUA-Lean v2, Table 8 https://arxiv.org/html/2610.01939v2#S5.T8',
+    },
+    {
+      modelId: 'roboharness-rl-9b',
+      score: 38.0,
+      notes: 'SFT and RL on clean scenes, evaluated with ORA unseen instructions. RoboHarness-RL v1, Table 1 https://arxiv.org/html/2611.32016v1#S3.T1 and https://arxiv.org/html/2611.32016v1#A1.SS1.SSS0.Px1.p3',
+    },
+  ],
+};
+
+// ============================================
 // RoboCasa365 Target50 (atomic and composite, 5 starts per task)
 // ============================================
 export const ROBOCASA365_TARGET50: Benchmark = {
@@ -1799,6 +1877,7 @@ export const ALL_BENCHMARKS: Benchmark[] = [
   KNOW_YOUR_CAMERA,
   ROBO_LAB,
   ROBO_DOJO_SIM,
+  ROBOTWIN_RANDOMIZED_250,
   ROBOCASA365_TARGET50,
   VLA_REPLICA,
   GLAM_MANIPULATION,
