@@ -36,7 +36,7 @@ export const LIBERO: Benchmark = {
     { id: 'object', name: 'LIBERO-Object', higherIsBetter: true, format: 'percentage' },
     { id: 'spatial', name: 'LIBERO-Spatial', higherIsBetter: true, format: 'percentage' },
   ],
-  lastUpdated: '2026-11-30',
+  lastUpdated: '2027-01-01',
   scores: [
     {
       modelId: 'lara-vla',
@@ -205,6 +205,12 @@ export const LIBERO: Benchmark = {
       score: 90.9,
       details: { goal: 94.4, object: 95.3, spatial: 83.0 },
       notes: 'Primary sources: https://arxiv.org/html/2604.02965, Table 1 and Sections 4.1-4.3; official repository: https://github.com/edsad122/SV-VLA; benchmark: https://lifelong-robot-learning.github.io/LIBERO/. SV-VLA uses a frozen OpenVLA-OFT heavy VLA with macro-action chunk K=64 and a learned verifier with light chunk K=8; it reports success rates (%) of Goal 94.4, Object 95.3, and Spatial 83.0, averaging 90.9% across the three reported suites, with 2.17x inference speed-up relative to the K=8 open-loop baseline. This is a verifier/inference-policy result rather than a separately pretrained VLA checkpoint and reports no LIBERO-Long score, so it is not directly comparable to standard four-suite model rows.'
+    },
+    {
+      modelId: 'airdive-joint',
+      score: 95.25,
+      details: { spatial: 99.2, object: 99.2, goal: 95.0, long: 87.6 },
+      notes: 'AirDive, Tables 74–75: https://arxiv.org/pdf/2612.47757v1#page=57. Joint controller: 1,905/2,000 across 40 tasks × 50 starts. Uses simulator depth and camera calibration. Development included benchmark examples. Per-start results: https://github.com/modaxiansheng/AirDive/blob/93a88a60a223427cefc5856d16dcbde6f47718af/results/base-paired.csv (joint_success).',
     },
   ],
 };
