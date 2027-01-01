@@ -36,7 +36,7 @@ export const LIBERO: Benchmark = {
     { id: 'object', name: 'LIBERO-Object', higherIsBetter: true, format: 'percentage' },
     { id: 'spatial', name: 'LIBERO-Spatial', higherIsBetter: true, format: 'percentage' },
   ],
-  lastUpdated: '2026-12-30',
+  lastUpdated: '2027-01-01',
   scores: [
     {
       modelId: 'lara-vla',
@@ -210,7 +210,7 @@ export const LIBERO: Benchmark = {
       modelId: 'airdive-joint',
       score: 95.25,
       details: { spatial: 99.2, object: 99.2, goal: 95.0, long: 87.6 },
-      notes: 'AirDive, Table 2 (full run): https://modaxiansheng.github.io/AirDive/papers/AirDive-20261229.pdf#page=4. Joint controller: 1,905/2,000 across 40 tasks with 50 starts each. Uses simulator depth and camera calibration. Development included benchmark examples. Per-start results: https://github.com/modaxiansheng/AirDive/blob/93a88a60a223427cefc5856d16dcbde6f47718af/results/base-paired.csv (joint_success).',
+      notes: 'AirDive, Tables 74–75: https://arxiv.org/pdf/2612.47757v1#page=57. Joint controller: 1,905/2,000 across 40 tasks × 50 starts. Uses simulator depth and camera calibration. Development included benchmark examples. Per-start results: https://github.com/modaxiansheng/AirDive/blob/93a88a60a223427cefc5856d16dcbde6f47718af/results/base-paired.csv (joint_success).',
     },
   ],
 };

@@ -1160,17 +1160,17 @@ export const MODELS: Record<string, ModelEntry> = {
     'airdive-joint': {
         id: 'airdive-joint',
         name: 'AirDive Joint (RGB-D)',
-        organization: 'NTU, Shanghai AI Lab, Dalian University of Technology, HKU, Beijing Jiaotong University',
+        organization: 'Nanyang Technological University, Shanghai Artificial Intelligence Laboratory, Dalian University of Technology, PsiBot, Beijing Jiaotong University',
         paper: {
             title: 'AirDive: Selective Corrections for Frozen Robot Policies',
-            authors: ['Ziying Song', 'Wanshui Gan', 'Lei Yang', 'Lin Liu', 'Zirui Li', 'Yangang Ren', 'Haibao Yu', 'Caiyan Jia', 'Chen Lv'],
+            authors: ['Ziying Song', 'Wanshui Gan', 'Lei Yang', 'Lin Liu', 'Zirui Li', 'Zhuoran Xu', 'Caiyan Jia', 'Chen Lv'],
             year: 2026,
-            url: 'https://modaxiansheng.github.io/AirDive/papers/AirDive-20261229.pdf',
+            arxivId: '2612.47757',
         },
         githubUrl: 'https://github.com/modaxiansheng/AirDive',
         websiteUrl: 'https://modaxiansheng.github.io/AirDive/',
         isOpenSource: true,
-        description: 'Program-based policy with a frozen text ranker and hand-written skills operating on calibrated RGB-D observations.',
+        description: 'A frozen text ranker and scripted skills operate on calibrated RGB-D observations. The skills were developed with AI coding agents.',
         dateAdded: '2026-12-30',
     },
 };
