@@ -501,7 +501,7 @@ export const LIBERO_PRO: Benchmark = {
     { id: 'obj_task', name: 'Object (Task)', higherIsBetter: true, format: 'decimal' },
     { id: 'obj_env', name: 'Object (Env)', higherIsBetter: true, format: 'decimal' },
   ],
-  lastUpdated: '2025-12-19',
+  lastUpdated: '2027-01-01',
   scores: [
     {
       modelId: 'pi0.5',
@@ -563,6 +563,17 @@ export const LIBERO_PRO: Benchmark = {
       score: 0.438,
       details: { obj_pos: 0.61, obj_task: 0.63, goal_pos: 0.43, goal_task: 0.36, spatial_pos: 0.29, spatial_task: 0.31 },
       notes: 'Primary source: https://arxiv.org/html/2606.19419v1, Table 1 and Sections 4.2–4.3; official project page: https://Playful-RATs.github.io; official repository: https://github.com/Playful-RATs/rats; benchmark definition: https://github.com/Zxy-MLlab/LIBERO-PRO. RATs reports LIBERO-PRO success rates (%) of Object Pos 61, Object Task 63, Goal Pos 43, Goal Task 36, Spatial Pos 29, and Spatial Task 31, with a six-split average of 43.8. The paper evaluates 10 tasks per split with 10 trials per task (600 reported rollouts); percentages are stored as fractions to match this registry. This row covers the six Pos/Task splits reported in the paper and is not directly comparable to legacy rows that include the full 20-column LIBERO-PRO schema or use different test-time systems.'
+    },
+    {
+      modelId: 'airdive-joint',
+      score: 0.810375,
+      details: {
+        goal_obj: 0.750, goal_pos: 0.716, goal_sem: 0.938, goal_task: 0.786,
+        spatial_obj: 0.772, spatial_pos: 0.848, spatial_sem: 0.972, spatial_task: 0.966,
+        l10_obj: 0.482, l10_pos: 0.656, l10_sem: 0.912, l10_task: 0.522,
+        obj_obj: 0.798, obj_pos: 0.872, obj_sem: 0.998, obj_task: 0.978
+      },
+      notes: 'Four axes only (16 of 20 cells). Environment was not evaluated. AirDive Joint reports 6,483/8,000 across Object substitution, Position, Semantic and Task perturbations, with 500 starts per cell. Uses calibrated simulator RGB-D and scripted skills developed on benchmark examples. Compare only matching splits. Tables 72 and 74 in https://arxiv.org/pdf/2612.47757v1#page=57. Per-start results at https://github.com/modaxiansheng/AirDive/blob/93a88a60a223427cefc5856d16dcbde6f47718af/results/checkpoint/pro-joint.csv.'
     },
   ],
 };
