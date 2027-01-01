@@ -419,6 +419,173 @@ export const ROBOTWIN: Benchmark = {
 };
 
 // ============================================
+// RoboTwin 2.0 (randomized, 250 episodes)
+// ============================================
+export const ROBOTWIN_RANDOMIZED_250: Benchmark = {
+  id: 'robotwin-randomized-250',
+  name: 'RoboTwin 2.0 (randomized, 250 episodes)',
+  shortName: 'RoboTwin · 250',
+  description: 'Paper results for 250 demo_randomized episodes across 50 tasks. Seed lists, instructions, training data and action budgets vary. The RPent list is one reference. Development runs are labeled. This setting is separate from the main RoboTwin table.',
+  iconEmoji: '🦾',
+  category: 'simulation',
+  paper: {
+    title: 'RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation',
+    authors: ['Tianxing Chen', 'Zanxin Chen', 'Baijun Chen', 'et al.'],
+    year: 2025,
+    arxivId: '2506.18088',
+  },
+  websiteUrl: 'https://robotwin-platform.github.io/',
+  datasetUrls: {
+    other: 'https://github.com/RLinf/RPent/blob/c2889077e36d47714245a81f04c0f5759c155001/components/sim/robotwin/eval/demo_randomized.json',
+  },
+  metrics: [
+    { id: 'randomized', name: 'Randomized SR (250)', higherIsBetter: true, format: 'percentage' },
+  ],
+  lastUpdated: '2027-01-01',
+  scores: [
+    {
+      modelId: 'rua-harness-astra',
+      score: 78.0,
+      notes: 'GPT-6 Astra in RUA-Harness, 100 turns. A separate reset gave 195/250. The common 249-episode subset scored 77.9%. RUA-R1 v2, Appendix C https://arxiv.org/html/2612.41437v2#A3.I1.i2',
+    },
+    {
+      modelId: 'airdive-robotwin',
+      score: 75.20,
+      notes: 'Development on these starts. Calibrated RGB-D, scripted skills and mostly seen instructions from RPent. 188/250 (75.20%), counting two interruptions as failures. AirDive v1, Table 72 https://arxiv.org/html/2612.47757v1#A11.T72 and https://github.com/modaxiansheng/AirDive/blob/93a88a60a223427cefc5856d16dcbde6f47718af/controllers/robotwin/README.md#L17-L26',
+    },
+    {
+      modelId: 'pyrua-lean-astra',
+      score: 69.2,
+      notes: 'Code with guides and LingBot-VLA, up to 40 calls. The authors replaced invalid seeds and reran service failures. PyRUA-Lean v2, Table 2 https://arxiv.org/html/2610.01939v2#S3.T2 and https://arxiv.org/html/2610.01939v2#A6',
+    },
+    {
+      modelId: 'pyrua-lean-astra-no-vla',
+      score: 68.8,
+      notes: 'Code with guides and no VLA primitive. Same starts as the full PyRUA-Lean run. PyRUA-Lean v2, Table 3 https://arxiv.org/html/2610.01939v2#S3.T3',
+    },
+    {
+      modelId: 'pyrua-tool-astra',
+      score: 60.0,
+      notes: 'Tool-calling arm with guides and LingBot-VLA in the PyRUA-Lean comparison. PyRUA-Lean v2, Table 2 https://arxiv.org/html/2610.01939v2#S3.T2',
+    },
+    {
+      modelId: 'harness-vla-cc',
+      score: 58.4,
+      notes: 'Clean-to-randomized transfer using task memory from a clean rollout and a frozen LingBot-VLA. Harness VLA v5, Table 6 https://arxiv.org/html/2607.08448v5#S3.T6',
+    },
+    {
+      modelId: 'harness-vla-codex',
+      score: 58.0,
+      notes: 'Clean-to-randomized transfer using task memory from a clean rollout and a frozen LingBot-VLA. Harness VLA v5, Table 6 https://arxiv.org/html/2607.08448v5#S3.T6',
+    },
+    {
+      modelId: 'midrobo-sft-hybrid',
+      score: 54.40,
+      notes: 'RGB-D code SFT, Dynamic-Hybrid inference, RT-250 column. The runner generates unseen instructions. MidRobo v1, Table 7 https://arxiv.org/html/2612.43021v1#S5.T7 and https://github.com/HumyuShi/MidRobo/blob/82a11854538e80e5fb3df11788710f3a54264882/harness/src/rua_harness/benches/robotwin/sim.py#L97-L108',
+    },
+    {
+      modelId: 'pyrua-lean-coder-v01-4b',
+      score: 52.4,
+      notes: 'The v0.1 planner trained on 45 LIBERO-PRO instances and used LingBot-VLA here. PyRUA-Lean v2, Table 8 https://arxiv.org/html/2610.01939v2#S5.T8',
+    },
+    {
+      modelId: 'roboharness-rl-9b',
+      score: 38.0,
+      notes: 'SFT and RL on clean scenes, evaluated with ORA unseen instructions. RoboHarness-RL v1, Table 1 https://arxiv.org/html/2611.32016v1#S3.T1 and https://arxiv.org/html/2611.32016v1#A1.SS1.SSS0.Px1.p3',
+    },
+  ],
+};
+
+// ============================================
+// RoboCasa365 Target50 (atomic and composite, 5 starts per task)
+// ============================================
+export const ROBOCASA365_TARGET50: Benchmark = {
+  id: 'robocasa365-target50',
+  name: 'RoboCasa365 Target50 (atomic and composite, 5 starts per task)',
+  shortName: 'RoboCasa365 · Atomic',
+  description: 'Target kitchens, five starts on each of 50 tasks. Order uses Atomic-Seen (90), a single split. Composite (160) covers 16 seen and 16 unseen tasks. Blank cells were unreported. The two 92.2% rows tie on atomic success. Access to simulator state and development tasks varies.',
+  iconEmoji: '🍳',
+  category: 'simulation',
+  paper: {
+    title: 'RoboCasa365: A Large-Scale Simulation Framework for Training and Benchmarking Generalist Robots',
+    authors: ['Soroush Nasiriany', 'Sepehr Nasiriany', 'Abhiram Maddukuri', 'Yuke Zhu'],
+    year: 2026,
+    arxivId: '2603.04356',
+  },
+  websiteUrl: 'https://robocasa.ai/',
+  githubUrl: 'https://github.com/robocasa/robocasa',
+  metrics: [
+    { id: 'atomic', name: 'Atomic-Seen (90)', higherIsBetter: true, format: 'percentage' },
+    { id: 'composite', name: 'Composite SR (160)', higherIsBetter: true, format: 'percentage' },
+    { id: 'seen', name: 'Composite seen (80)', higherIsBetter: true, format: 'percentage' },
+    { id: 'unseen', name: 'Composite unseen (80)', higherIsBetter: true, format: 'percentage' },
+  ],
+  lastUpdated: '2027-01-01',
+  scores: [
+    {
+      modelId: 'auriga-astra',
+      score: 92.2,
+      details: { composite: 62.5, seen: 67.5, unseen: 57.5 },
+      notes: 'GPT-6 Astra with access to live success predicates. Target kitchens in Auriga v1, Table 5 https://arxiv.org/html/2611.01112v1#S6.T5',
+    },
+    {
+      modelId: 'harness-vla-codex',
+      score: 92.2,
+      details: { seen: 61.3, unseen: 13.8 },
+      notes: 'RLDX-1 with task memory from a separate reference seed. Tied with Auriga on Atomic-Seen. Harness VLA v5, Table 22 https://arxiv.org/html/2607.08448v5#A8.T22',
+    },
+    {
+      modelId: 'harness-vla-astra',
+      score: 87.78,
+      details: { seen: 43.75, unseen: 42.50 },
+      notes: 'Codex with GPT-6 Astra and RLDX-1, same evaluation protocol as Table 4. Harness VLA v5, Table 22 https://arxiv.org/html/2607.08448v5#A8.T22',
+    },
+    {
+      modelId: 'pyrua-lean-astra',
+      score: 86.7,
+      details: { composite: 39.4 },
+      notes: 'Code with RLDX-1. The authors replaced one CoffeeSetupMug seed after a rendering failure. PyRUA-Lean v2, Table 2 https://arxiv.org/html/2610.01939v2#S3.T2 and https://arxiv.org/html/2610.01939v2#A6',
+    },
+    {
+      modelId: 'harness-vla-cc',
+      score: 80.0,
+      details: { seen: 47.5, unseen: 15.0 },
+      notes: 'Claude Code with RLDX-1 and task memory from a separate reference seed. Harness VLA v5, Table 22 https://arxiv.org/html/2607.08448v5#A8.T22',
+    },
+    {
+      modelId: 'pyrua-tool-astra',
+      score: 78.9,
+      details: { composite: 34.4 },
+      notes: 'Tool calling with RLDX-1 in the PyRUA-Lean comparison. PyRUA-Lean v2, Table 2 https://arxiv.org/html/2610.01939v2#S3.T2',
+    },
+    {
+      modelId: 'pyrua-lean-coder-v01-4b',
+      score: 76.7,
+      details: { composite: 19.4 },
+      notes: 'The v0.1 planner trained on 45 LIBERO-PRO instances and used RLDX-1 here. PyRUA-Lean v2, Table 8 https://arxiv.org/html/2610.01939v2#S5.T8',
+    },
+    {
+      modelId: 'airdive-target50',
+      score: 68.89,
+      details: { composite: 12.50, seen: 11.25, unseen: 13.75 },
+      notes: 'Development on these starts with task-specific code, calibrated RGB-D and simulator state. All refusals count as failures. Atomic 62/90 (68.89%) and composite 20/160 (12.50%). CoffeeSetupMug uses seed 6 in place of 4. AirDive v1, Table 246 https://arxiv.org/html/2612.47757v1#Ax13.T246 and https://github.com/modaxiansheng/AirDive/blob/93a88a60a223427cefc5856d16dcbde6f47718af/controllers/robocasa365/README.md#L16-L25',
+    },
+    {
+      modelId: 'pyrua-lean-astra-no-vla',
+      score: 65.6,
+      details: { composite: 20.0 },
+      notes: 'Code with no VLA primitive. Same starts as the full PyRUA-Lean run. PyRUA-Lean v2, Table 3 https://arxiv.org/html/2610.01939v2#S3.T3',
+    },
+    {
+      modelId: 'rldx-1',
+      score: 60.0,
+      details: { seen: 21.3, unseen: 5.0 },
+      notes: 'Frozen policy evaluated directly in target kitchens. Harness VLA v5, Table 4 https://arxiv.org/html/2607.08448v5#S3.T4',
+    },
+  ],
+};
+
+// ============================================
 // SIMPLER-Env
 // ============================================
 export const SIMPLER_ENV: Benchmark = {
@@ -1710,6 +1877,8 @@ export const ALL_BENCHMARKS: Benchmark[] = [
   KNOW_YOUR_CAMERA,
   ROBO_LAB,
   ROBO_DOJO_SIM,
+  ROBOTWIN_RANDOMIZED_250,
+  ROBOCASA365_TARGET50,
   VLA_REPLICA,
   GLAM_MANIPULATION,
   ARMNETBENCH,
