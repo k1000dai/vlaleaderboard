@@ -1173,6 +1173,22 @@ export const MODELS: Record<string, ModelEntry> = {
         description: 'A frozen text ranker and scripted skills operate on calibrated RGB-D observations. The skills were developed with AI coding agents.',
         dateAdded: '2026-12-30',
     },
+    'goya-v8': {
+        id: 'goya-v8',
+        name: 'GOYA v8',
+        organization: 'GOYA',
+        paper: {
+            title: 'GOYA completes 85.6% of LIBERO-PRO without a neural network',
+            authors: ['Nemanja Djordjevic'],
+            year: 2027,
+            url: 'https://github.com/goyaos/libero-pro-v8-results',
+        },
+        websiteUrl: 'https://github.com/goyaos/libero-pro-v8-results',
+        isOpenSource: false,
+        description:
+            'Engineered Rust programs for perception, language and motion planning. CPU-only, two RGB cameras without depth, no neural network. Developed with AI coding assistance.',
+        dateAdded: '2027-01-02',
+    },
 };
 
 // Merge auto-generated RoboLab and RoboDojo models. Hand-maintained entries above always win.
