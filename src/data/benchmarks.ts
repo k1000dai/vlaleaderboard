@@ -501,7 +501,7 @@ export const LIBERO_PRO: Benchmark = {
     { id: 'obj_task', name: 'Object (Task)', higherIsBetter: true, format: 'decimal' },
     { id: 'obj_env', name: 'Object (Env)', higherIsBetter: true, format: 'decimal' },
   ],
-  lastUpdated: '2025-12-19',
+  lastUpdated: '2027-01-02',
   scores: [
     {
       modelId: 'pi0.5',
@@ -563,6 +563,17 @@ export const LIBERO_PRO: Benchmark = {
       score: 0.438,
       details: { obj_pos: 0.61, obj_task: 0.63, goal_pos: 0.43, goal_task: 0.36, spatial_pos: 0.29, spatial_task: 0.31 },
       notes: 'Primary source: https://arxiv.org/html/2606.19419v1, Table 1 and Sections 4.2–4.3; official project page: https://Playful-RATs.github.io; official repository: https://github.com/Playful-RATs/rats; benchmark definition: https://github.com/Zxy-MLlab/LIBERO-PRO. RATs reports LIBERO-PRO success rates (%) of Object Pos 61, Object Task 63, Goal Pos 43, Goal Task 36, Spatial Pos 29, and Spatial Task 31, with a six-split average of 43.8. The paper evaluates 10 tasks per split with 10 trials per task (600 reported rollouts); percentages are stored as fractions to match this registry. This row covers the six Pos/Task splits reported in the paper and is not directly comparable to legacy rows that include the full 20-column LIBERO-PRO schema or use different test-time systems.'
+    },
+    {
+      modelId: 'goya-v8',
+      score: 0.8557,
+      details: {
+        goal_obj: 0.742, goal_pos: 0.780, goal_sem: 0.986, goal_task: 0.982, goal_env: 0.894,
+        spatial_obj: 0.984, spatial_pos: 0.834, spatial_sem: 0.976, spatial_task: 0.888, spatial_env: 0.738,
+        l10_obj: 0.548, l10_pos: 0.722, l10_sem: 0.900, l10_task: 0.732, l10_env: 0.840,
+        obj_obj: 0.874, obj_pos: 0.980, obj_sem: 0.916, obj_task: 0.908, obj_env: 0.890
+      },
+      notes: 'Self-reported; not confirmed by the benchmark authors. Source: https://github.com/goyaos/libero-pro-v8-results. 8,557/10,000 episodes (200 tasks x 50 starts). Engineered Rust programs, not a VLA: CPU-only, two RGB cameras without depth, known camera poses, no neural network, no network access during the run. Object and furniture appearance recorded beforehand from original LIBERO. The Env column uses scenes and starts regenerated with the LIBERO-PRO tool (5 of 40 tasks keep their room), so it is not directly comparable to rows using other Env files. The 160 other tasks guided development; 1,159 starts had been played before (85.67% without them).',
     },
   ],
 };
